@@ -1,4 +1,5 @@
 import emailjs, { EmailJSResponseStatus } from "@emailjs/browser";
+import { icons } from "../../icons";
 import { getContactSendDiagnostic, getContactSendUserMessage } from "./emailJsErrors";
 import {
   checkContactRateLimit,
@@ -17,8 +18,7 @@ export type ContactFormOptions = {
 
 function restoreSubmitButton(btn: HTMLButtonElement): void {
   btn.disabled = false;
-  btn.innerHTML =
-    '<span class="iconify" data-icon="mdi:email" aria-hidden="true"></span> Envoyer';
+  btn.innerHTML = `${icons.mailSend("btn__icon")} <span>Envoyer</span>`;
 }
 
 function setSubmitLoading(btn: HTMLButtonElement | null): void {

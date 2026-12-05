@@ -1,945 +1,1271 @@
-import "./style.css";
-import avatarImg from "./assets/images/moi.png";
-import heroImg from "./assets/images/image.png";
-import portfolio1 from "./assets/web/1.png";
-import portfolio2 from "./assets/web/2.png";
-import portfolio3 from "./assets/web/3.png";
-import portfolio4 from "./assets/web/4.png";
-import portfolio5 from "./assets/web/5.png";
-import portfolio6 from "./assets/web/6.png";
-import portfolio7 from "./assets/web/7.png";
-import portfolio8 from "./assets/web/8.png";
-import portfolio9 from "./assets/web/9.png";
-import portfolio10 from "./assets/web/10.png";
-import portfolio11 from "./assets/web/11.png";
-import portfolio12 from "./assets/web/12.png";
-import portfolio13 from "./assets/web/13.png";
-import portfolio14 from "./assets/web/14.png";
-import portfolio15 from "./assets/web/15.png";
-import portfolio16 from "./assets/web/16.png";
-import portfolio17 from "./assets/web/17.png";
-import portfolio18 from "./assets/web/18.png";
-import portfolio19 from "./assets/web/19.png";
-import portfolio20 from "./assets/web/20.png";
-import portfolio21 from "./assets/web/21.png";
-import portfolio22 from "./assets/web/22.png";
-import mobile1 from "./assets/mobile/1.png";
-import mobile2 from "./assets/mobile/2.png";
-import mobile3 from "./assets/mobile/3.png";
-import mobile4 from "./assets/mobile/4.png";
-import mobile5 from "./assets/mobile/5.png";
-import mobile6 from "./assets/mobile/6.png";
-import mobile7 from "./assets/mobile/7.png";
-import mobile8 from "./assets/mobile/8.png";
-import mobile9 from "./assets/mobile/9.png";
-import mobile10 from "./assets/mobile/10.png";
-import mobile11 from "./assets/mobile/11.png";
-import mobile12 from "./assets/mobile/12.png";
-import mobile13 from "./assets/mobile/13.png";
-import mobile14 from "./assets/mobile/14.png";
-import mobile15 from "./assets/mobile/15.png";
-import mobile16 from "./assets/mobile/16.png";
-import mobile17 from "./assets/mobile/17.png";
-import mobile18 from "./assets/mobile/18.png";
-import mobile19 from "./assets/mobile/19.jpg";
-import mobile20 from "./assets/mobile/20.jpg";
-import mobile21 from "./assets/mobile/21.jpeg";
-import mobile22 from "./assets/mobile/22.jpeg";
-import mobile23 from "./assets/mobile/23.jpeg";
-import mobile24 from "./assets/mobile/24.jpeg";
-import mobile25 from "./assets/mobile/25.jpeg";
-import mobile26 from "./assets/mobile/26.jpeg";
-import cert1 from "./assets/certificats/1.png";
-import cert2 from "./assets/certificats/2.png";
-import cert3 from "./assets/certificats/3.png";
-import cert4 from "./assets/certificats/4.png";
-import cert5 from "./assets/certificats/5.png";
-import cert6 from "./assets/certificats/6.png";
-import cert7 from "./assets/certificats/7.png";
-import cert8 from "./assets/certificats/8.png";
-import cert9 from "./assets/certificats/9.png";
-import cert10 from "./assets/certificats/10.png";
-import cert11 from "./assets/certificats/11.png";
-import cert12 from "./assets/certificats/12.png";
-import cert13 from "./assets/certificats/13.png";
-import cert14 from "./assets/certificats/14.jpg";
-import memoirePDF from "./assets/docs/Mémoire_License_ACOSSINOU_Marcel_GL3.pdf";
-import cvPDF from "./assets/docs/CV_Marcel_Omer_ACOSSINOU.pdf";
-import { mountHeroScene } from "./three/heroScene";
-import { setupContactForm } from "./lib/contact/setupContactForm";
-import "@iconify/iconify";
+import './style.css'
+import '@iconify/iconify'
+import avatarImg from './assets/images/moi.png'
+import heroImg from './assets/images/image.png'
+import memoirePDF from './assets/docs/Mémoire_License_ACOSSINOU_Marcel_GL3.pdf'
+import cvPDF from './assets/docs/CV_Marcel_Omer_ACOSSINOU.pdf'
+import { icons } from './icons'
+import { mountHeroScene } from './three/heroScene'
+import { mountScrollReveal, mountTilt3D } from './effects/tilt3d'
+import { setupContactForm } from './lib/contact/setupContactForm'
+import {
+  certifications,
+  experiences,
+  otherProjects,
+  projects,
+  skillCategories,
+  type FormationItem,
+  type GallerySlide,
+  type ProjectCategory,
+  type ProjectItem,
+} from './data/portfolioData'
 
-type ProjectMedia =
-  | { kind: "image"; src: string; alt: string }
-  | { kind: "video"; src: string; poster?: string };
+const app = document.querySelector<HTMLDivElement>('#app')
+if (!app) throw new Error('Élément #app introuvable')
 
-type ProjectLink = { label: string; href: string };
+const DEFAULT_TITLE = 'Marcel Omer ACOSSINOU | Développeur Full-Stack Web & Mobile'
 
-type Project = {
-  tag: string;
-  category: "web" | "mobile" | "api" | "autre";
-  title: string;
-  description: string;
-  stack: string;
-  media?: ProjectMedia;
-  links?: ProjectLink[];
-};
+const formations: FormationItem[] = [
+  {
+    title: 'Licence professionnelle — Génie Logiciel',
+    period: '2022 – 2025',
+    institution: "IFRI, Université d'Abomey-Calavi",
+    location: 'Abomey-Calavi, Bénin',
+    actionLabel: 'Mon mémoire',
+    actionHref: memoirePDF,
+    actionDownload: 'Mémoire_License_ACOSSINOU_Marcel_GL3.pdf',
+  },
+  {
+    title: 'Baccalauréat série D',
+    period: '2021 – 2022',
+    institution: 'CEG Kouhounou-Vêdoko',
+    location: 'Cotonou, Bénin',
+  },
+  {
+    title: "Brevet d'Études du Premier Cycle (BEPC) — MC",
+    period: '2018 – 2019',
+    institution: 'CEG Dowa',
+    location: 'Porto-Novo, Bénin',
+  },
+  {
+    title: "Certificat d'Études Primaires (CEP)",
+    period: '2012 – 2013',
+    institution: 'École Primaire Publique Ouando',
+    location: 'Porto-Novo, Bénin',
+  },
+]
 
-const app = document.querySelector<HTMLDivElement>("#app");
-if (!app) throw new Error("Élément #app introuvable");
+const totalScreens = projects.reduce((acc, p) => acc + p.gallery.length, 0)
+const currentYear = new Date().getFullYear()
+const currentLocation = {
+  label: 'Cotonou, Bénin',
+  coordinates: '6.377622, 2.393574',
+}
+const mapQuery = encodeURIComponent(currentLocation.coordinates)
 
-// Pour ajouter tes médias:
-// - images: mets-les dans `src/assets/projects/` puis `import ... from '...'`
-// - vidéos: pareil (mp4/webm). Attention: une grosse vidéo = build plus lourd.
-const projects: Project[] = [
-  { tag: "Web", category: "web", title: "Dashboard Analytics", description: "Tableaux, auth, rôles, exports. Performance et accessibilité.", stack: "React / Node", media: { kind: "image", src: portfolio1, alt: "Portfolio 1" }, links: [{ label: "Démo", href: "https://exemple.com" }, { label: "Code", href: "https://github.com/ton-compte/ton-repo" }] },
-  { tag: "Mobile", category: "mobile", title: "App de suivi", description: "Offline-first, synchro, notifications, UX simple.", stack: "Flutter / Firebase", media: { kind: "image", src: mobile1, alt: "Mobile 1" }, links: [{ label: "Projet", href: "https://exemple.com" }] },
-  { tag: "API", category: "api", title: "Service REST", description: "API documentée, tests, cache et observabilité.", stack: "Express / Postgres", media: { kind: "image", src: portfolio3, alt: "Portfolio 3" }, links: [{ label: "Docs", href: "https://exemple.com" }] },
-  { tag: "Web", category: "web", title: "Landing Page", description: "Interface moderne, conversion et responsive design.", stack: "HTML / CSS / JS", media: { kind: "image", src: portfolio4, alt: "Portfolio 4" }, links: [{ label: "Voir", href: "https://exemple.com" }] },
-  { tag: "Mobile", category: "mobile", title: "Application native", description: "Expérience mobile fluide avec animations et UX optimisée.", stack: "React Native", media: { kind: "image", src: mobile2, alt: "Mobile 2" }, links: [{ label: "Voir", href: "https://exemple.com" }] },
-  { tag: "Autre", category: "autre", title: "Projet e-commerce", description: "Catalogue produit, panier et paiement en ligne.", stack: "Vue / Firebase", media: { kind: "image", src: portfolio6, alt: "Portfolio 6" }, links: [{ label: "Voir", href: "https://exemple.com" }] },
-  { tag: "Web", category: "web", title: "Présentation UX/UI", description: "Design axé utilisateur et prototype interactif.", stack: "Figma / Web", media: { kind: "image", src: portfolio7, alt: "Portfolio 7" }, links: [{ label: "Voir", href: "https://exemple.com" }] },
+function renderVisualStage(p: ProjectItem): string {
+  const badge = p.featured ? `<span class="phare-badge">Projet phare</span>` : ''
+  const v = p.visual
 
-  { tag: "Web", category: "web", title: "Projet Web 2", description: "Description du projet.", stack: "Web", media: { kind: "image", src: portfolio2, alt: "Portfolio 2" } },
-  { tag: "Web", category: "web", title: "Projet Web 5", description: "Description du projet.", stack: "Web", media: { kind: "image", src: portfolio5, alt: "Portfolio 5" } },
-  { tag: "Web", category: "web", title: "Projet Web 8", description: "Description du projet.", stack: "Web", media: { kind: "image", src: portfolio8, alt: "Portfolio 8" } },
-  { tag: "Web", category: "web", title: "Projet Web 9", description: "Description du projet.", stack: "Web", media: { kind: "image", src: portfolio9, alt: "Portfolio 9" } },
-  { tag: "Web", category: "web", title: "Projet Web 10", description: "Description du projet.", stack: "Web", media: { kind: "image", src: portfolio10, alt: "Portfolio 10" } },
-  { tag: "Web", category: "web", title: "Projet Web 11", description: "Description du projet.", stack: "Web", media: { kind: "image", src: portfolio11, alt: "Portfolio 11" } },
-  { tag: "Web", category: "web", title: "Projet Web 12", description: "Description du projet.", stack: "Web", media: { kind: "image", src: portfolio12, alt: "Portfolio 12" } },
-  { tag: "Web", category: "web", title: "Projet Web 13", description: "Description du projet.", stack: "Web", media: { kind: "image", src: portfolio13, alt: "Portfolio 13" } },
-  { tag: "Web", category: "web", title: "Projet Web 14", description: "Description du projet.", stack: "Web", media: { kind: "image", src: portfolio14, alt: "Portfolio 14" } },
-  { tag: "Web", category: "web", title: "Projet Web 15", description: "Description du projet.", stack: "Web", media: { kind: "image", src: portfolio15, alt: "Portfolio 15" } },
-  { tag: "Web", category: "web", title: "Projet Web 16", description: "Description du projet.", stack: "Web", media: { kind: "image", src: portfolio16, alt: "Portfolio 16" } },
-  { tag: "Web", category: "web", title: "Projet Web 17", description: "Description du projet.", stack: "Web", media: { kind: "image", src: portfolio17, alt: "Portfolio 17" } },
-  { tag: "Web", category: "web", title: "Projet Web 18", description: "Description du projet.", stack: "Web", media: { kind: "image", src: portfolio18, alt: "Portfolio 18" } },
-  { tag: "Web", category: "web", title: "Projet Web 19", description: "Description du projet.", stack: "Web", media: { kind: "image", src: portfolio19, alt: "Portfolio 19" } },
-  { tag: "Web", category: "web", title: "Projet Web 20", description: "Description du projet.", stack: "Web", media: { kind: "image", src: portfolio20, alt: "Portfolio 20" } },
-  { tag: "Web", category: "web", title: "Projet Web 21", description: "Description du projet.", stack: "Web", media: { kind: "image", src: portfolio21, alt: "Portfolio 21" } },
-  { tag: "Web", category: "web", title: "Projet Web 22", description: "Description du projet.", stack: "Web", media: { kind: "image", src: portfolio22, alt: "Portfolio 22" } },
-  
-  { tag: "Mobile", category: "mobile", title: "Projet Mobile 3", description: "Description du projet.", stack: "Mobile", media: { kind: "image", src: mobile3, alt: "Mobile 3" } },
-  { tag: "Mobile", category: "mobile", title: "Projet Mobile 4", description: "Description du projet.", stack: "Mobile", media: { kind: "image", src: mobile4, alt: "Mobile 4" } },
-  { tag: "Mobile", category: "mobile", title: "Projet Mobile 5", description: "Description du projet.", stack: "Mobile", media: { kind: "image", src: mobile5, alt: "Mobile 5" } },
-  { tag: "Mobile", category: "mobile", title: "Projet Mobile 6", description: "Description du projet.", stack: "Mobile", media: { kind: "image", src: mobile6, alt: "Mobile 6" } },
-  { tag: "Mobile", category: "mobile", title: "Projet Mobile 7", description: "Description du projet.", stack: "Mobile", media: { kind: "image", src: mobile7, alt: "Mobile 7" } },
-  { tag: "Mobile", category: "mobile", title: "Projet Mobile 8", description: "Description du projet.", stack: "Mobile", media: { kind: "image", src: mobile8, alt: "Mobile 8" } },
-  { tag: "Mobile", category: "mobile", title: "Projet Mobile 9", description: "Description du projet.", stack: "Mobile", media: { kind: "image", src: mobile9, alt: "Mobile 9" } },
-  { tag: "Mobile", category: "mobile", title: "Projet Mobile 10", description: "Description du projet.", stack: "Mobile", media: { kind: "image", src: mobile10, alt: "Mobile 10" } },
-  { tag: "Mobile", category: "mobile", title: "Projet Mobile 11", description: "Description du projet.", stack: "Mobile", media: { kind: "image", src: mobile11, alt: "Mobile 11" } },
-  { tag: "Mobile", category: "mobile", title: "Projet Mobile 12", description: "Description du projet.", stack: "Mobile", media: { kind: "image", src: mobile12, alt: "Mobile 12" } },
-  { tag: "Mobile", category: "mobile", title: "Projet Mobile 13", description: "Description du projet.", stack: "Mobile", media: { kind: "image", src: mobile13, alt: "Mobile 13" } },
-  { tag: "Mobile", category: "mobile", title: "Projet Mobile 14", description: "Description du projet.", stack: "Mobile", media: { kind: "image", src: mobile14, alt: "Mobile 14" } },
-  { tag: "Mobile", category: "mobile", title: "Projet Mobile 15", description: "Description du projet.", stack: "Mobile", media: { kind: "image", src: mobile15, alt: "Mobile 15" } },
-  { tag: "Mobile", category: "mobile", title: "Projet Mobile 16", description: "Description du projet.", stack: "Mobile", media: { kind: "image", src: mobile16, alt: "Mobile 16" } },
-  { tag: "Mobile", category: "mobile", title: "Projet Mobile 17", description: "Description du projet.", stack: "Mobile", media: { kind: "image", src: mobile17, alt: "Mobile 17" } },
-  { tag: "Mobile", category: "mobile", title: "Projet Mobile 18", description: "Description du projet.", stack: "Mobile", media: { kind: "image", src: mobile18, alt: "Mobile 18" } },
-  { tag: "Mobile", category: "mobile", title: "Projet Mobile 19", description: "Description du projet.", stack: "Mobile", media: { kind: "image", src: mobile19, alt: "Mobile 19" } },
-  { tag: "Mobile", category: "mobile", title: "Projet Mobile 20", description: "Description du projet.", stack: "Mobile", media: { kind: "image", src: mobile20, alt: "Mobile 20" } },
-  { tag: "Mobile", category: "mobile", title: "Projet Mobile 21", description: "Description du projet.", stack: "Mobile", media: { kind: "image", src: mobile21, alt: "Mobile 21" } },
-  { tag: "Mobile", category: "mobile", title: "Projet Mobile 22", description: "Description du projet.", stack: "Mobile", media: { kind: "image", src: mobile22, alt: "Mobile 22" } },
-  { tag: "Mobile", category: "mobile", title: "Projet Mobile 23", description: "Description du projet.", stack: "Mobile", media: { kind: "image", src: mobile23, alt: "Mobile 23" } },
-  { tag: "Mobile", category: "mobile", title: "Projet Mobile 24", description: "Description du projet.", stack: "Mobile", media: { kind: "image", src: mobile24, alt: "Mobile 24" } },
-  { tag: "Mobile", category: "mobile", title: "Projet Mobile 25", description: "Description du projet.", stack: "Mobile", media: { kind: "image", src: mobile25, alt: "Mobile 25" } },
-  { tag: "Mobile", category: "mobile", title: "Projet Mobile 26", description: "Description du projet.", stack: "Mobile", media: { kind: "image", src: mobile26, alt: "Mobile 26" } }
-];
-
-const renderProjectMedia = (media?: ProjectMedia) => {
-  if (!media) return "";
-  if (media.kind === "image") {
-    return `<img class="card__media" src="${media.src}" alt="${media.alt}" loading="lazy" />`;
+  if (v.kind === 'browser-phone') {
+    return `
+      <div class="visual-stage">
+        ${badge}
+        <div class="stage-browser-wrap">
+          <div class="browser-frame">
+            <div class="browser-frame__bar" aria-hidden="true">
+              <span class="dot-red"></span>
+              <span class="dot-amber"></span>
+              <span class="dot-green"></span>
+              <span class="browser-frame__domain">${v.domain}</span>
+            </div>
+            <div class="browser-frame__screen">
+              <img src="${v.desktop}" alt="Aperçu web ${p.title}" loading="lazy" />
+            </div>
+          </div>
+          <div class="overlapping-phone">
+            <img src="${v.mobile}" alt="Aperçu mobile ${p.title}" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    `
   }
-  const poster = media.poster ? ` poster="${media.poster}"` : "";
-  return `<video class="card__media" src="${media.src}"${poster} muted loop playsinline controls></video>`;
-};
 
+  if (v.kind === 'browser') {
+    return `
+      <div class="visual-stage">
+        ${badge}
+        <div class="stage-browser-wrap">
+          <div class="browser-frame">
+            <div class="browser-frame__bar" aria-hidden="true">
+              <span class="dot-red"></span>
+              <span class="dot-amber"></span>
+              <span class="dot-green"></span>
+              <span class="browser-frame__domain">${v.domain}</span>
+            </div>
+            <div class="browser-frame__screen">
+              <img src="${v.desktop}" alt="Aperçu ${p.title}" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </div>
+    `
+  }
+
+  return `
+    <div class="visual-stage">
+      ${badge}
+      <div class="phones-3-stage">
+        <div class="phone-bezel phone-bezel--side">
+          <img src="${v.screens[0]}" alt="${p.title} écran 1" loading="lazy" />
+        </div>
+        <div class="phone-bezel phone-bezel--center">
+          <img src="${v.screens[1]}" alt="${p.title} écran principal" loading="lazy" />
+        </div>
+        <div class="phone-bezel phone-bezel--side">
+          <img src="${v.screens[2]}" alt="${p.title} écran 3" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  `
+}
+
+function renderProjectCard(p: ProjectItem, index: number): string {
+  const maxTags = p.stack.slice(0, 4)
+  const extraCount = p.stack.length - maxTags.length
+  const liveBtn = p.liveUrl
+    ? `<a class="circle-action-link" href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" aria-label="Visiter ${p.title}" title="Voir le site">${icons.externalLink()}</a>`
+    : ''
+
+  return `
+    <article
+      class="project-card tilt-glare"
+      data-tilt
+      data-tilt-max="5"
+      data-tilt-scale="1.015"
+      data-aos="fade-up"
+      data-aos-delay="${(index % 3) * 80}"
+    >
+      ${renderVisualStage(p)}
+      <div class="project-card__body">
+        <div class="project-card__badges">
+          <span class="badge-cat">${p.categoryLabel}</span>
+          <span class="badge-status">
+            <span class="status-dot status-dot--${p.statusColor}" aria-hidden="true"></span>
+            ${p.status}
+          </span>
+        </div>
+        <h3 class="project-card__title">
+          <a class="project-card__link" href="/projets/${p.slug}" data-spa-link>${p.title}</a>
+        </h3>
+        <p class="project-card__meta">${p.client} · ${p.year}</p>
+        <p class="project-card__summary">${p.summary}</p>
+        <ul class="stack-pills" aria-label="Technologies">
+          ${maxTags.map((t) => `<li>${t}</li>`).join('')}
+          ${extraCount > 0 ? `<li>+${extraCount}</li>` : ''}
+        </ul>
+        <div class="project-card__foot">
+          <span class="case-study-cta" aria-hidden="true">
+            Étude de cas ${icons.arrowRight()}
+          </span>
+          <div>${liveBtn}</div>
+        </div>
+      </div>
+    </article>
+  `
+}
+
+function renderHomeSections(): string {
+  return `
+    <!-- Section 1 : Accueil / Hero -->
+    <section id="accueil" class="hero">
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero__overlay" aria-hidden="true"></div>
+      <div class="hero__content" data-aos="fade-up">
+        <h1 class="hero__title">Marcel Omer ACOSSINOU</h1>
+        <h2 class="hero__subtitle">DÉVELOPPEUR FULL-STACK WEB &amp; MOBILE</h2>
+        <p class="hero__lead">
+          Plateformes web, dashboards métiers et applications mobiles Flutter conçus de bout en bout avec une attention particulière portée au design et à l'expérience utilisateur.
+        </p>
+        <p class="hero__typed-line" aria-live="polite">
+          Je <span id="typed" class="textType"></span><span class="typed-cursor" aria-hidden="true">|</span>
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="/#portfolio" data-spa-link>
+            ${icons.briefcase()} <span>Voir mes projets</span>
+          </a>
+          <a class="btn btn--outline" href="${cvPDF}" download="CV_Marcel_Omer_ACOSSINOU.pdf">
+            ${icons.download()} <span>Télécharger mon CV</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2 : À propos -->
+    <section id="a-propos" class="section section--a">
+      <div class="section__inner">
+        <h2 class="section__title" data-aos="fade-up"><span class="animated-border">À pr</span>opos</h2>
+        <div class="about-grid">
+          <div class="portrait-card tilt-glare" data-tilt data-tilt-max="6" data-aos="fade-up" data-aos-delay="100" id="portrait-cycler">
+            <img class="portrait-card__img is-active" src="${avatarImg}" alt="Marcel Omer ACOSSINOU" />
+            <img class="portrait-card__img" src="${heroImg}" alt="Marcel Omer ACOSSINOU — portrait" />
+          </div>
+
+          <div data-aos="fade-up" data-aos-delay="180">
+            <p class="about__eyebrow">DÉVELOPPEUR FULL-STACK WEB &amp; MOBILE</p>
+            <h3 class="about__headline">Concevoir des interfaces modernes, performantes et orientées utilisateur.</h3>
+            <p class="about__text">
+              Titulaire d'une Licence professionnelle en Génie Logiciel à l'IFRI (Université d'Abomey-Calavi), j'ai bâti une solide polyvalence entre le Front-end, le Back-end et le développement Mobile multiplateforme.
+            </p>
+            <p class="about__text">
+              Curieux, autonome et rigoureux, j'accorde autant d'importance à l'architecture technique (API REST, bases de données SQL/NoSQL) qu'aux finitions visuelles, à l'accessibilité et à la fluidité des parcours utilisateurs.
+            </p>
+
+            <ul class="feature-cards">
+              <li class="feature-card tilt-glare" data-tilt data-tilt-max="6">
+                <p class="feature-card__title">Full-stack de bout en bout</p>
+                <p class="feature-card__desc">De la maquette Figma à la mise en production : UI, API REST, base de données et déploiement.</p>
+              </li>
+              <li class="feature-card tilt-glare" data-tilt data-tilt-max="6">
+                <p class="feature-card__title">Web &amp; mobile</p>
+                <p class="feature-card__desc">Applications web réactives (Next.js, React, Vue.js) et mobiles natives cross-platform (Flutter, React Native).</p>
+              </li>
+              <li class="feature-card tilt-glare" data-tilt data-tilt-max="6">
+                <p class="feature-card__title">Qualité &amp; rigueur</p>
+                <p class="feature-card__desc">Code maintenable, automatisation n8n, esprit d'équipe et veille technologique continue.</p>
+              </li>
+            </ul>
+
+            <div class="about-meta">
+              <div class="about-meta__item">
+                <span class="about-meta__label">Poste recherché</span>
+                <span class="about-meta__value">Développeur Web &amp; Mobile</span>
+              </div>
+              <div class="about-meta__item">
+                <span class="about-meta__label">Localisation</span>
+                <span class="about-meta__value">${currentLocation.label}</span>
+              </div>
+              <div class="about-meta__item">
+                <span class="about-meta__label">Email</span>
+                <span class="about-meta__value">acsomer752@gmail.com</span>
+              </div>
+              <div class="about-meta__item">
+                <span class="about-meta__label">Téléphone</span>
+                <span class="about-meta__value">+229 0151247165</span>
+              </div>
+              <div class="about-meta__item">
+                <span class="about-meta__label">Langues</span>
+                <span class="about-meta__value">Français, Anglais, Fon</span>
+              </div>
+              <div class="about-meta__item">
+                <span class="about-meta__label">Statut</span>
+                <span class="about-meta__value about-meta__value--ok">Disponible immédiatement</span>
+              </div>
+            </div>
+
+            <div class="about__cta-row">
+              <a class="btn btn--primary" href="${cvPDF}" download="CV_Marcel_Omer_ACOSSINOU.pdf">
+                ${icons.download()} <span>Télécharger mon CV</span>
+              </a>
+              <div class="about__socials" aria-label="Profils professionnels">
+                <a href="https://www.linkedin.com/in/marcel-omer-acossinou-87223626a/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                  ${icons.linkedin()}
+                </a>
+                <a href="https://github.com/OmerMarcel" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                  ${icons.github()}
+                </a>
+                <a href="https://www.upwork.com/freelancers/~0180615a347561d54b?mp_source=share" target="_blank" rel="noopener noreferrer" aria-label="Upwork">
+                  ${icons.upwork()}
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3 : Expérience -->
+    <section id="experience" class="section section--b">
+      <div class="section__inner">
+        <h2 class="section__title" data-aos="fade-up"><span class="animated-border">Expé</span>rience</h2>
+        <ul class="timeline-list">
+          ${experiences
+            .map(
+              (exp, idx) => `
+              <li class="titreFormation" data-aos="fade-up" data-aos-delay="${idx * 90}">
+                <div class="timeline-header">
+                  <h3 class="timeline-role">${exp.role}</h3>
+                  <span class="date-pill">${exp.period}</span>
+                </div>
+                <p class="timeline-company">${exp.company} <span>· ${exp.location}</span></p>
+                <p class="timeline-summary">${exp.summary}</p>
+                <ul class="timeline-bullets">
+                  ${exp.highlights.map((h) => `<li>${h}</li>`).join('')}
+                </ul>
+                ${
+                  exp.projectSlugs?.length
+                    ? `<p class="timeline-projects">
+                        <span class="timeline-projects__label">Projets :</span>
+                        ${exp.projectSlugs
+                          .map(
+                            (ps) =>
+                              `<a class="project-pill-btn" href="/projets/${ps.slug}" data-spa-link>${ps.label}</a>`,
+                          )
+                          .join('')}
+                      </p>`
+                    : ''
+                }
+              </li>
+            `,
+            )
+            .join('')}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 4 : Portfolio -->
+    <section id="portfolio" class="section section--a">
+      <div class="section__inner">
+        <h2 class="section__title" data-aos="fade-up"><span class="animated-border">Port</span>folio</h2>
+        <div class="portfolio-head" data-aos="fade-up" data-aos-delay="100">
+          <p class="portfolio-intro">
+            Sélection de projets web, tableaux de bord et applications mobiles réalisés en entreprise, à l'université et en indépendant. Ouvrez chaque étude de cas pour découvrir le contexte, ma contribution, les fonctionnalités et les captures d'écran.
+          </p>
+          <dl class="kpi-list">
+            <div class="kpi-item">
+              <dt>projets présentés</dt>
+              <dd>${projects.length + otherProjects.length}</dd>
+            </div>
+            <div class="kpi-item">
+              <dt>écrans web &amp; mobiles</dt>
+              <dd>${totalScreens}</dd>
+            </div>
+            <div class="kpi-item">
+              <dt>certifications obtenues</dt>
+              <dd>${certifications.length}</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="filter-bar" data-aos="fade-up" data-aos-delay="140">
+          <div class="filter-pills" role="group" aria-label="Filtrer les projets">
+            <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">Tous (${projects.length})</button>
+            <button type="button" class="filter-pill" data-filter="web" aria-pressed="false">Web (${projects.filter((p) => p.categories.includes('web')).length})</button>
+            <button type="button" class="filter-pill" data-filter="mobile" aria-pressed="false">Mobile (${projects.filter((p) => p.categories.includes('mobile')).length})</button>
+            <button type="button" class="filter-pill" data-filter="api" aria-pressed="false">Back-end &amp; API (${projects.filter((p) => p.categories.includes('api')).length})</button>
+          </div>
+          <span class="filter-count" id="projects-count">${projects.length} projets affichés</span>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          ${projects.map((p, i) => renderProjectCard(p, i)).join('')}
+        </div>
+
+        <h3 class="other-projects-title" data-aos="fade-up">Autres réalisations</h3>
+        <div class="other-projects-grid">
+          ${otherProjects
+            .map(
+              (op, idx) => `
+              <article class="other-card tilt-glare" data-tilt data-tilt-max="4" data-aos="fade-up" data-aos-delay="${idx * 70}">
+                <h4>${op.title}</h4>
+                <p class="other-card__stack">${op.stack}</p>
+                <p>${op.description}</p>
+              </article>
+            `,
+            )
+            .join('')}
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5 : Compétences -->
+    <section id="competence" class="section section--b">
+      <div class="section__inner">
+        <h2 class="section__title" data-aos="fade-up"><span class="animated-border">Comp</span>étences</h2>
+        ${skillCategories
+          .map(
+            (cat, cIdx) => `
+            <div class="skills-category" data-aos="fade-up" data-aos-delay="${cIdx * 80}">
+              <h3 class="skills-category__title">${cat.title}</h3>
+              <ul class="skills-list">
+                ${cat.items
+                  .map(
+                    (skill) => `
+                    <li class="skill-tile">
+                      <span class="skill-tile__icon" aria-hidden="true">
+                        ${
+                          skill.svgKey
+                            ? icons[skill.svgKey]()
+                            : `<span class="iconify" data-icon="${skill.iconify}"></span>`
+                        }
+                      </span>
+                      <p class="skill-tile__label">${skill.label}</p>
+                    </li>
+                  `,
+                  )
+                  .join('')}
+              </ul>
+            </div>
+          `,
+          )
+          .join('')}
+      </div>
+    </section>
+
+    <!-- Section 6 : Formation -->
+    <section id="formation" class="section section--a">
+      <div class="section__inner">
+        <h2 class="section__title" data-aos="fade-up"><span class="animated-border">Form</span>ation</h2>
+        <ul class="timeline-list timeline-grid-2">
+          ${formations
+            .map(
+              (f, idx) => `
+              <li class="titreFormation" data-aos="fade-up" data-aos-delay="${idx * 80}">
+                <div class="timeline-header">
+                  <h3 class="timeline-role">${f.title}</h3>
+                  <span class="date-pill">${f.period}</span>
+                </div>
+                <p class="timeline-company">${f.institution} <span>· ${f.location}</span></p>
+                ${
+                  f.actionHref
+                    ? `<div style="margin-top: 14px;">
+                        <a class="btn btn--primary btn--small" href="${f.actionHref}" download="${f.actionDownload ?? ''}">
+                          ${icons.download()} <span>${f.actionLabel}</span>
+                        </a>
+                      </div>`
+                    : ''
+                }
+              </li>
+            `,
+            )
+            .join('')}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 7 : Certifications -->
+    <section id="certifications" class="section section--b">
+      <div class="section__inner">
+        <h2 class="section__title" data-aos="fade-up"><span class="animated-border">Cert</span>ifications</h2>
+        <div class="certs-grid">
+          ${certifications
+            .map(
+              (cert, idx) => `
+              <button
+                type="button"
+                class="cert-card tilt-glare"
+                data-tilt
+                data-tilt-max="5"
+                data-cert-index="${idx}"
+                data-aos="fade-up"
+                data-aos-delay="${(idx % 3) * 70}"
+                aria-label="Agrandir le certificat ${cert.title}"
+              >
+                <div class="cert-card__thumb">
+                  <img src="${cert.src}" alt="${cert.title}" loading="lazy" />
+                  <span class="cert-card__expand" aria-hidden="true">${icons.expand()}</span>
+                </div>
+                <div class="cert-card__body">
+                  <p class="cert-card__issuer">${cert.issuer} · ${cert.date}</p>
+                  <h3 class="cert-card__title">${cert.title}</h3>
+                </div>
+              </button>
+            `,
+            )
+            .join('')}
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 8 : Contact -->
+    <section id="contact" class="section section--a">
+      <div class="section__inner">
+        <h2 class="section__title" data-aos="fade-up"><span class="animated-border">Cont</span>act</h2>
+        <p class="contact-intro" data-aos="fade-up" data-aos-delay="80">
+          Si mon profil vous intéresse ou que vous souhaitez collaborer sur un projet web ou mobile, n'hésitez pas à m'écrire via le formulaire ou mes coordonnées directes.
+        </p>
+
+        <div class="contact-grid">
+          <div class="contact-info-card" data-aos="fade-up" data-aos-delay="120">
+            <div class="infoContact">
+              <div class="infoIcone">${icons.mapMarker()}</div>
+              <div>
+                <p class="infoContact__title">Adresse</p>
+                <p class="infoContact__value">${currentLocation.label}</p>
+              </div>
+            </div>
+            <div class="infoContact">
+              <div class="infoIcone">${icons.mdEmail()}</div>
+              <div>
+                <p class="infoContact__title">Email</p>
+                <p class="infoContact__value">acsomer752@gmail.com</p>
+              </div>
+            </div>
+            <div class="infoContact">
+              <div class="infoIcone">${icons.mdSmartphone()}</div>
+              <div>
+                <p class="infoContact__title">Téléphone</p>
+                <p class="infoContact__value">(+229) 0151247165</p>
+              </div>
+            </div>
+            <div class="contact-map">
+              <iframe
+                src="https://maps.google.com/maps?q=${mapQuery}&z=17&hl=fr&output=embed"
+                title="Localisation : ${currentLocation.label}"
+                loading="lazy"
+                allowfullscreen=""
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+          </div>
+
+          <div class="contact-form-card" data-aos="fade-up" data-aos-delay="200">
+            <form class="contact-form" id="contact-form">
+              <div id="contact-form-feedback" class="form__feedback form__feedback--hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+              <div class="hp-contact" aria-hidden="true">
+                <label><input type="text" name="company" autocomplete="off" tabindex="-1" /></label>
+              </div>
+              <label>
+                <span>Nom *</span>
+                <input name="name" placeholder="Votre nom *" autocomplete="family-name" maxlength="80" required />
+              </label>
+              <label>
+                <span>Prénom *</span>
+                <input name="firstname" placeholder="Votre prénom *" autocomplete="given-name" maxlength="80" required />
+              </label>
+              <label>
+                <span>Courriel *</span>
+                <input name="email" type="email" placeholder="exemple@domaine.com *" autocomplete="email" maxlength="254" required />
+              </label>
+              <label>
+                <span>Téléphone *</span>
+                <input name="phone" placeholder="+229 ..." autocomplete="tel" maxlength="32" inputmode="tel" required />
+              </label>
+              <label class="full">
+                <span>Message *</span>
+                <textarea name="message" placeholder="Décrivez votre projet ou votre message *" rows="6" maxlength="4000" required></textarea>
+              </label>
+              <button class="btn btn--submit" type="submit">
+                ${icons.mailSend()} <span>Envoyer</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  `
+}
+
+function renderCaseStudyStageCapture(slide: GallerySlide, p: ProjectItem): string {
+  if (slide.kind === 'mobile') {
+    return `
+      <div class="case-phone-frame">
+        <img src="${slide.src}" alt="${slide.caption}" />
+      </div>
+    `
+  }
+
+  return `
+    <div class="browser-frame">
+      <div class="browser-frame__bar" aria-hidden="true">
+        <span class="dot-red"></span>
+        <span class="dot-amber"></span>
+        <span class="dot-green"></span>
+        <span class="browser-frame__domain">${p.domain ?? 'marcel-portfolio.app'}</span>
+      </div>
+      <div class="browser-frame__screen">
+        <img src="${slide.src}" alt="${slide.caption}" />
+      </div>
+    </div>
+  `
+}
+
+function renderCaseStudyPage(p: ProjectItem): string {
+  const idx = projects.findIndex((item) => item.slug === p.slug)
+  const prevProj = projects[(idx - 1 + projects.length) % projects.length]
+  const nextProj = projects[(idx + 1) % projects.length]
+  const firstSlide = p.gallery[0]
+
+  return `
+    <section id="portfolio" class="case-study-page">
+      <div class="case-study-inner">
+        <nav aria-label="Fil d'Ariane" class="breadcrumb">
+          <ol>
+            <li><a href="/" data-spa-link>Accueil</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="/#portfolio" data-spa-link>Portfolio</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" class="breadcrumb__current">${p.title}</li>
+          </ol>
+        </nav>
+
+        <div class="case-study-hero">
+          <header>
+            <div class="project-card__badges">
+              <span class="badge-cat">${p.categoryLabel}</span>
+              <span class="badge-status">
+                <span class="status-dot status-dot--${p.statusColor}" aria-hidden="true"></span>
+                ${p.status}
+              </span>
+            </div>
+            <h1 class="case-study-title">${p.title}</h1>
+            <p class="case-study-lead">${p.summary}</p>
+
+            <dl class="case-study-meta">
+              <div>
+                <dt>Client</dt>
+                <dd>${p.client}</dd>
+              </div>
+              <div>
+                <dt>Réalisé avec</dt>
+                <dd>${p.realisedWith}</dd>
+              </div>
+              <div>
+                <dt>Année</dt>
+                <dd>${p.year}</dd>
+              </div>
+              <div>
+                <dt>Secteur</dt>
+                <dd>${p.sector}</dd>
+              </div>
+              <div>
+                <dt>Plateformes</dt>
+                <dd>${p.platforms}</dd>
+              </div>
+            </dl>
+
+            <div class="case-study-cta-wrap">
+              ${
+                p.liveUrl
+                  ? `<a class="case-study-live-btn" href="${p.liveUrl}" target="_blank" rel="noopener noreferrer">
+                      ${icons.externalLink()} <span>Voir le site</span>
+                    </a>`
+                  : `<p class="case-study-private-note">Projet en production — démonstration disponible sur demande.</p>`
+              }
+            </div>
+          </header>
+
+          <div class="case-gallery-col">
+            <div class="case-gallery-stage">
+              <button
+                type="button"
+                id="case-capture-btn"
+                class="case-capture-btn${firstSlide?.kind === 'mobile' ? ' case-capture-btn--mobile' : ''}"
+                aria-label="Agrandir : ${firstSlide?.caption ?? p.title}"
+              >
+                <div id="case-capture-frame">
+                  ${firstSlide ? renderCaseStudyStageCapture(firstSlide, p) : ''}
+                </div>
+                <span class="case-zoom-pill" aria-hidden="true">${icons.expand()} Agrandir</span>
+              </button>
+
+              ${
+                p.gallery.length > 1
+                  ? `<button type="button" id="case-prev-btn" class="stage-nav-btn stage-nav-btn--prev" aria-label="Capture précédente">
+                      ${icons.chevronLeft()}
+                    </button>
+                    <button type="button" id="case-next-btn" class="stage-nav-btn stage-nav-btn--next" aria-label="Capture suivante">
+                      ${icons.chevronRight()}
+                    </button>`
+                  : ''
+              }
+            </div>
+
+            <p class="case-gallery-caption" aria-live="polite" id="case-gallery-caption">
+              <span id="case-caption-text">${firstSlide?.caption ?? ''}</span>
+              <span class="case-gallery-counter" id="case-caption-counter">1 / ${p.gallery.length}</span>
+            </p>
+
+            ${
+              p.gallery.length > 1
+                ? `<ul class="case-thumbs" aria-label="Captures d'écran">
+                    ${p.gallery
+                      .map(
+                        (slide, sIdx) => `
+                        <li class="case-thumb-item">
+                          <button
+                            type="button"
+                            class="case-thumb-btn ${slide.kind === 'mobile' ? 'case-thumb-btn--mobile' : 'case-thumb-btn--desktop'}${sIdx === 0 ? ' is-active' : ''}"
+                            data-case-thumb="${sIdx}"
+                            aria-label="Afficher : ${slide.caption}"
+                            aria-current="${sIdx === 0 ? 'true' : 'false'}"
+                          >
+                            <img src="${slide.src}" alt="${slide.caption}" loading="lazy" />
+                          </button>
+                        </li>
+                      `,
+                      )
+                      .join('')}
+                  </ul>`
+                : ''
+            }
+          </div>
+        </div>
+
+        <div class="case-content-grid">
+          <section class="case-card">
+            <h2 class="case-card__heading">Contexte</h2>
+            <p class="case-card__prose">${p.context}</p>
+          </section>
+
+          <section class="case-card">
+            <h2 class="case-card__heading">Ma contribution</h2>
+            <ul class="case-check-list">
+              ${p.contribution
+                .map(
+                  (c) => `
+                  <li>
+                    ${icons.check('case-check-icon')}
+                    <span>${c}</span>
+                  </li>
+                `,
+                )
+                .join('')}
+            </ul>
+          </section>
+
+          <section class="case-card">
+            <h2 class="case-card__heading">Fonctionnalités clés</h2>
+            <ul class="case-check-list">
+              ${p.features
+                .map(
+                  (f) => `
+                  <li>
+                    ${icons.check('case-check-icon')}
+                    <span>${f}</span>
+                  </li>
+                `,
+                )
+                .join('')}
+            </ul>
+          </section>
+
+          <section class="case-card">
+            <h2 class="case-card__heading">Stack technique</h2>
+            <ul class="case-stack-pills">
+              ${p.stack.map((s) => `<li>${s}</li>`).join('')}
+            </ul>
+            ${
+              p.results?.length
+                ? `<h3 class="case-card__subheading">Résultats</h3>
+                  <ul class="case-check-list">
+                    ${p.results
+                      .map(
+                        (r) => `
+                        <li>
+                          ${icons.check('case-check-icon')}
+                          <span>${r}</span>
+                        </li>
+                      `,
+                      )
+                      .join('')}
+                  </ul>`
+                : ''
+            }
+          </section>
+        </div>
+
+        <div class="case-contact-cta">
+          <p class="case-contact-cta__title">Un projet similaire en tête ?</p>
+          <p class="case-contact-cta__desc">Parlons de vos besoins : site, plateforme métier ou application mobile.</p>
+          <a class="btn btn--primary" href="/#contact" data-spa-link>
+            ${icons.envelope()} <span>Me contacter</span>
+          </a>
+        </div>
+
+        <nav aria-label="Autres projets" class="case-prev-next">
+          <a class="case-nav-card" href="/projets/${prevProj.slug}" data-spa-link>
+            <span class="case-nav-card__kicker">${icons.arrowLeft()} Projet précédent</span>
+            <span class="case-nav-card__title">${prevProj.title}</span>
+          </a>
+          <a class="case-nav-card case-nav-card--next" href="/projets/${nextProj.slug}" data-spa-link>
+            <span class="case-nav-card__kicker">Projet suivant ${icons.arrowRight()}</span>
+            <span class="case-nav-card__title">${nextProj.title}</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+  `
+}
+
+// ── Render Persistent Shell ────────────────────────────────────────────────
 app.innerHTML = `
-<div class="bg-grid" aria-hidden="true"></div>
+<div class="shell" id="top">
+  <button class="hamburger-btn" id="hamburger-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="sidebar-nav">
+    ${icons.hamburger()}
+  </button>
+  <div class="drawer-overlay" id="drawer-overlay" aria-hidden="true"></div>
 
-<div class="layout" id="top">
-  <aside class="sidebar" aria-label="Navigation">
-    <div class="profile">
-      <img class="avatar" src="${avatarImg}" alt="Photo de profil" />
-      <div class="name">Marcel Omer ACOSSINOU</div>
-      <div class="social" aria-label="Réseaux">
-        <a class="icon-btn" href="https://github.com/OmerMarcel" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.69c-2.77.6-3.35-1.18-3.35-1.18c-.45-1.15-1.1-1.45-1.1-1.45c-.9-.62.07-.6.07-.6c1 .07 1.52 1.03 1.52 1.03c.89 1.53 2.34 1.09 2.91.83c.09-.65.35-1.09.63-1.34c-2.21-.25-4.54-1.11-4.54-4.95c0-1.09.39-1.98 1.03-2.68c-.1-.25-.45-1.27.1-2.64c0 0 .84-.27 2.75 1.02A9.58 9.58 0 0 1 12 6.8c.85 0 1.71.11 2.51.33c1.91-1.29 2.75-1.02 2.75-1.02c.55 1.37.2 2.39.1 2.64c.64.7 1.03 1.59 1.03 2.68c0 3.85-2.34 4.7-4.57 4.95c.36.31.68.92.68 1.86v2.75c0 .26.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+  <aside class="sidebar" id="sidebar-nav" aria-label="Navigation principale">
+    <button class="drawer-close" id="drawer-close" type="button" aria-label="Fermer le menu">
+      ${icons.close()}
+    </button>
+
+    <div class="sidebar__profile">
+      <div class="avatar-wrap">
+        <img class="avatar" src="${avatarImg}" alt="Marcel Omer ACOSSINOU" />
+        <a href="/#accueil" data-spa-link class="brand-badge" title="Logo MA — Marcel ACOSSINOU" aria-label="Logo MA">
+          ${icons.brandLogo()}
         </a>
-        <a class="icon-btn" href="https://www.linkedin.com/in/marcel-omer-acossinou-87223626a/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.94 6.5a1.94 1.94 0 1 1-3.88 0a1.94 1.94 0 0 1 3.88 0ZM3.5 8.5H6.4V21H3.5V8.5Zm5.3 0h2.78v1.7h.04c.39-.73 1.35-1.5 2.78-1.5c2.97 0 3.52 1.96 3.52 4.51V21h-2.9v-6.2c0-1.48-.03-3.39-2.07-3.39c-2.07 0-2.39 1.61-2.39 3.28V21h-2.9V8.5Z"/></svg>
+      </div>
+      <h2 class="sidebar__name">Marcel Omer ACOSSINOU</h2>
+      <p class="sidebar__role">Full-Stack Web &amp; Mobile</p>
+      <div class="social-row" aria-label="Réseaux sociaux">
+        <a class="social-link" href="https://github.com/OmerMarcel" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          ${icons.github()}
         </a>
-        <a class="icon-btn" href="https://www.upwork.com/freelancers/~0180615a347561d54b?mp_source=share" target="_blank" rel="noopener noreferrer" aria-label="Upwork">
-          <span class="iconify" data-icon="simple-icons:upwork" aria-hidden="true"></span>
+        <a class="social-link" href="https://www.linkedin.com/in/marcel-omer-acossinou-87223626a/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          ${icons.linkedin()}
+        </a>
+        <a class="social-link" href="https://www.upwork.com/freelancers/~0180615a347561d54b?mp_source=share" target="_blank" rel="noopener noreferrer" aria-label="Upwork">
+          ${icons.upwork()}
         </a>
       </div>
     </div>
-    <nav class="menu" aria-label="Menu">
-      <a class="menu__item is-active" href="#accueil"><span class="mi iconify" data-icon="mdi:home" aria-hidden="true"></span> Accueil</a>
-      <a class="menu__item" href="#a-propos"><span class="mi iconify" data-icon="mdi:account" aria-hidden="true"></span> À propos</a>
-      <a class="menu__item" href="#competences"><span class="mi iconify" data-icon="mdi:star" aria-hidden="true"></span> Compétences</a>
-      <a class="menu__item" href="#formation"><span class="mi iconify" data-icon="mdi:school" aria-hidden="true"></span> Formation</a>
-      <a class="menu__item" href="#portfolio"><span class="mi iconify" data-icon="mdi:briefcase" aria-hidden="true"></span> Portfolio</a>
-      <a class="menu__item" href="#certifications"><span class="mi iconify" data-icon="mdi:certificate" aria-hidden="true"></span> Certifications</a>
-      <a class="menu__item" href="#contact"><span class="mi iconify" data-icon="mdi:email" aria-hidden="true"></span> Contact</a>
+
+    <nav class="nav" aria-label="Menu de navigation">
+      <a class="nav__item selected" href="/#accueil" data-spa-link data-nav-id="accueil">${icons.home()} <span>Accueil</span></a>
+      <a class="nav__item" href="/#a-propos" data-spa-link data-nav-id="a-propos">${icons.user()} <span>À propos</span></a>
+      <a class="nav__item" href="/#experience" data-spa-link data-nav-id="experience">${icons.briefcase()} <span>Expérience</span></a>
+      <a class="nav__item" href="/#portfolio" data-spa-link data-nav-id="portfolio">${icons.laptopCode()} <span>Portfolio</span></a>
+      <a class="nav__item" href="/#competence" data-spa-link data-nav-id="competence">${icons.star()} <span>Compétences</span></a>
+      <a class="nav__item" href="/#formation" data-spa-link data-nav-id="formation">${icons.graduationCap()} <span>Formation</span></a>
+      <a class="nav__item" href="/#certifications" data-spa-link data-nav-id="certifications">${icons.certificate()} <span>Certifications</span></a>
+      <a class="nav__item" href="/#contact" data-spa-link data-nav-id="contact">${icons.envelope()} <span>Contact</span></a>
     </nav>
 
     <div class="sidebar__foot">
-      <div><strong>©</strong> Copyright <strong>${new Date().getFullYear()}</strong></div>
-      <div class="muted">Réalisé par <strong>Marcel Omer ACOSSINOU</strong></div>
+      <div class="foot-copy">${icons.copyright()} <span>Copyright ${currentYear}</span></div>
+      <div class="foot-author">Réalisé par Marcel Omer ACOSSINOU</div>
     </div>
   </aside>
 
-  <main class="content">
-    <section id="accueil" class="panel heroPanel">
-      <div class="panel__head">
-        <h1>Marcel Omer ACOSSINOU</h1>
-        <h2 class="subtitle">DÉVELOPPEUR WEB & MOBILE</h2>
-        <div class="typewrap" aria-label="Statut">
-          <p id="status-text" class="availability" aria-live="polite"></p>
-          <div class="typebar" aria-hidden="true">
-            <div id="status-bar" class="typebar__fill"></div>
-          </div>
-        </div>
-      </div>
-      <div class="panel__bg" aria-hidden="true">
-        <canvas id="hero-canvas"></canvas>
-        <div class="panel__overlay"></div>
-      </div>
-    </section>
+  <main class="main-content" id="main-content">
+    <div id="page-view"></div>
 
-    <section id="a-propos" class="panel">
-      <div class="panel__title">
-        <h1>À propos</h1>
-        <div class="underline"></div>
-      </div>
-      <div class="panel__body">
-        <div class="twoCol">
-          <div class="aboutCard">
-            <h1>Développeur Web & Mobile</h1>
-            <div class="aboutMeta">
-              <div><span class="label">Téléphone :</span><span class="value">+229 0151247165</span></div>
-              <div><span class="label">Ville :</span><span class="value">Cotonou</span></div>
-              <div><span class="label">Email :</span><span class="value">acsomer752@gmail.com</span></div>
-              <div><span class="label">Disponibilité :</span><span class="value ok">Disponible</span></div>
-            </div>
-            <p class="para">
-              Passionné par le développement web et mobile, j’ai développé une solide polyvalence en travaillant 
-              aussi bien sur le Front-end que sur le Back-end. Sensible au design et à l’expérience utilisateur,
-              je conçois des interfaces modernes, intuitives et attractives, avec une attention particulière portée
-              aux détails visuels. Curieux, autonome et motivé par l’apprentissage continu, je m’intéresse 
-              constamment aux nouvelles technologies afin d’améliorer mes compétences et de proposer des solutions
-              innovantes. Dynamique et proactif, j’accorde également une grande importance à l’intégrité, à l’esprit
-              d’équipe et au partage des connaissances. Mon ambition est d’intégrer une agence dynamique en tant que
-              développeur web et mobile junior pour contribuer à la réalisation de projets innovants et à fort impact.
-            </p>
-            <a class="btn btn--small aboutCard__cta" href="${cvPDF}" download="CV_Marcel_Omer_ACOSSINOU.pdf" aria-label="Télécharger le CV">Télécharger mon CV</a>
-          </div>
-          <div class="photoCard" aria-label="Photo">
-            <img src="${heroImg}" alt="Photo" />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="competences" class="panel">
-      <div class="panel__title">
-        <h1>Compétences</h1>
-        <div class="underline"></div>
-      </div>
-      <div class="panel__body">
-        <div class="skillsGrid" aria-label="Compétences">
-          ${[
-            { icon: "logos:html-5", label: "HTML5" },
-            { icon: "logos:css-3", label: "CSS3" },
-            { icon: "logos:javascript", label: "JavaScript" },
-            { icon: "logos:bootstrap", label: "Bootstrap" },
-            { icon: "logos:tailwindcss-icon", label: "Tailwind" },
-            { icon: "logos:react", label: "ReactJS" },
-            { icon: "logos:nextjs", label: "NextJS" },
-            { icon: "logos:nodejs", label: "NodeJS" },
-            { icon: "logos:postgresql", label: "PostgreSQL" },
-            { icon: "logos:mongodb", label: "MongoDB" },
-            { icon: "logos:mysql", label: "SQL" },
-            { icon: "logos:flutter", label: "Flutter" },
-            { icon: "logos:react", label: "React Native" },
-            { icon: "simple-icons:n8n", label: "n8n" },
-            { icon: "logos:postman", label: "Postman" },
-            { icon: "mdi:api", label: "API" },
-            { icon: "logos:firebase", label: "Firebase" },
-            { icon: "logos:git", label: "Git" },
-            { icon: "logos:figma", label: "Figma" },
-            { icon: "logos:wordpress", label: "WordPress" },
-          ]
-            .map(
-              (skill) =>
-                `<article class="skill">
-                  <span class="skill__icon iconify" data-icon="${skill.icon}" aria-hidden="true"></span>
-                  <span class="skill__label">${skill.label}</span>
-                </article>`,
-            )
-            .join("")}
-        </div>
-      </div>
-    </section>
-
-    <section id="formation" class="panel">
-      <div class="panel__title">
-        <h1>Formation</h1>
-        <div class="underline"></div>
-      </div>
-      <div class="panel__body panel__body--scroll">
-        <div class="timeline" aria-label="Parcours scolaire">
-          <article class="tItem">
-            <div class="tDot" ></div>
-            <div class="tCard">
-              <div class="tTop">
-                <h2>Licence professionnelle — Génie Logiciel</h2>
-                <span class="tYear">2022 – 2025</span>
-              </div>
-              <p class="tDesc">IFRI, Université d’Abomey Calavi<br />Calavi, Bénin</p>
-              <a class="btn btn--small" href="${memoirePDF}" download="Mémoire_License_ACOSSINOU_Marcel_GL3.pdf" aria-label="Mon mémoire">Mon mémoire</a>
-            </div>
-          </article>
-
-          <article class="tItem">
-            <div class="tDot"></div>
-            <div class="tCard">
-              <div class="tTop">
-                <h2>Brevet d’Étude du Premier Cycle (BEPC) Moderne Court (MC)</h2>
-                <span class="tYear">2018 – 2019</span>
-              </div>
-              <p class="tDesc">CEG DOWA<br />Porto-Novo, Bénin</p>
-            </div>
-          </article>
-
-          <article class="tItem">
-            <div class="tDot"></div>
-            <div class="tCard">
-              <div class="tTop">
-                <h2>Baccalauréat série D</h2>
-                <span class="tYear">2021 – 2022</span>
-              </div>
-              <p class="tDesc">CEG KOUHOUNOU-VEDOKO<br />Cotonou, Bénin</p>
-            </div>
-          </article>
-          <article class="tItem">
-            <div class="tDot"></div>
-            <div class="tCard">
-              <div class="tTop">
-                <h2>Certificat d’Étude Primaire (CEP)</h2>
-                <span class="tYear">2012 – 2013</span>
-              </div>
-              <p class="tDesc">Ecole Primaire Publique OUANDO<br />Porto-Novo, Bénin</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="portfolio" class="panel">
-      <div class="panel__title">
-        <h1>Portfolio</h1>
-        <div class="underline"></div>
-      </div>
-      <div class="panel__body">
-        <div class="filters" role="radiogroup" aria-label="Filtres portfolio">
-          <label class="filter">
-            <input class="fRadio" type="radio" name="portfolio-filter" data-filter="all" checked />
-            Tous les projets
-          </label>
-          <label class="filter">
-            <input class="fRadio" type="radio" name="portfolio-filter" data-filter="web" />
-            Projets Web
-          </label>
-          <label class="filter">
-            <input class="fRadio" type="radio" name="portfolio-filter" data-filter="mobile" />
-            Projets Mobiles
-          </label>
-        </div>
-        <div class="underlinee"></div>
-        <div class="cards cards--portfolio cards--scroll">
-          <article class="card pCard">
-            <div class="carousel">
-              <div class="carousel-inner" id="carousel-inner">
-              </div>
-              <div class="carousel-indicators" id="carousel-indicators" aria-label="Progression du carrousel"></div>
-              <div class="carousel-controls">
-                <button class="carousel-btn" id="prev-btn" aria-label="Précédent">‹</button>
-                <button class="carousel-btn" id="next-btn" aria-label="Suivant">›</button>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="certifications" class="panel">
-      <div class="panel__title">
-        <h1>Certifications</h1>
-        <div class="underline"></div>
-      </div>
-      <div class="panel__body">
-        <div class="cards cards--portfolio cards--scroll" id="cert-cards-container">
-          <article class="card pCard">
-            <div class="carousel">
-              <div class="carousel-inner" id="cert-carousel-inner">
-              </div>
-              <div class="carousel-indicators" id="cert-carousel-indicators" aria-label="Progression du carrousel certifications"></div>
-              <div class="carousel-controls">
-                <button class="carousel-btn" id="cert-prev-btn" aria-label="Précédent">‹</button>
-                <button class="carousel-btn" id="cert-next-btn" aria-label="Suivant">›</button>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="panel">
-      <div class="panel__title">
-        <h1>Contact</h1>
-        <div class="underline"></div>
-      </div>
-      <div class="panel__body">
-        <p class="mutede2">
-           Si mon profil vous intéresse ou la réalisation d’un projet vous tente ainsi que toute autre demande particulière liée à mes 
-           compétences, n’hésitez pas à me contacter.
-        </p>
-        <div class="contact2">
-          <div class="contactCards" aria-label="Coordonnées">
-            <div class="cCard">
-              <div class="cIcon">
-                <span class="iconify" data-icon="mdi:map-marker" aria-hidden="true"></span>
-              </div>
-              <div>
-                <div class="cTitle">Adresse</div>
-                <div class="mutede">Cotonou, Bénin</div>
-              </div>
-              <div class="cIcon">
-                <span class="iconify" data-icon="mdi:email" aria-hidden="true"></span>
-              </div>
-              <div>
-                <div class="cTitle">Email</div>
-                <div class="mutede">acsomer752@gmail.com</div>
-              </div>
-              <div class="cIcon">
-                <span class="iconify" data-icon="mdi:phone" aria-hidden="true"></span>
-              </div>
-              <div>
-                <div class="cTitle">Téléphone</div>
-                <div class="mutede">(+229) 0151247165</div>
-              </div>
-            </div>
-          </div>
-
-          <form class="form form--grid" id="contact-form">
-            <div id="contact-form-feedback" class="form__feedback form__feedback--hidden" role="status" aria-live="polite" aria-atomic="true"></div>
-            <div class="hp-contact" aria-hidden="true">
-              <label><input type="text" name="company" autocomplete="off" tabindex="-1" /></label>
-            </div>
-            <label>
-              <span></span>
-              <input name="name" placeholder="Nom *" autocomplete="family-name" maxlength="80" required />
-            </label>
-            <label>
-              <span></span>
-              <input name="firstname" placeholder="Prénom *" autocomplete="given-name" maxlength="80" required />
-            </label>
-            <label>
-              <span></span>
-              <input name="email" type="email" placeholder="Courriel *" autocomplete="email" maxlength="254" required />
-            </label>
-            <label>
-              <span></span>
-              <input name="phone" placeholder="Téléphone *" autocomplete="tel" maxlength="32" inputmode="tel" required />
-            </label>
-            <label class="full">
-              <span></span>
-              <textarea name="message" placeholder="Message *" rows="5" maxlength="4000" required></textarea>
-            </label>
-            <button class="btn btn--small btn--submit" type="submit">
-              <span class="iconify" data-icon="mdi:email" aria-hidden="true"></span>
-              Envoyer
-            </button>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <button class="toTop" type="button" aria-label="Remonter">
-      <span class="iconify" data-icon="mdi:chevron-up" aria-hidden="true"></span>
-    </button>
+    <footer class="mobile-footer">
+      <div class="foot-copy">${icons.copyright()} <span>Copyright ${currentYear}</span></div>
+      <div class="foot-author">Réalisé par Marcel Omer ACOSSINOU</div>
+    </footer>
   </main>
-</div>
-`;
 
-const canvas = document.querySelector<HTMLCanvasElement>("#hero-canvas");
-if (canvas) {
-  const unmount = mountHeroScene({ canvas });
-  window.addEventListener("beforeunload", () => unmount(), { once: true });
-}
+  <button class="button-up" id="scroll-top-btn" type="button" aria-label="Remonter en haut de la page">
+    ${icons.angleUp()}
+  </button>
 
-// ── Hamburger menu mobile ──────────────────────────────────────────────────
-const sidebar  = document.querySelector<HTMLElement>(".sidebar");
-const menuNav  = document.querySelector<HTMLElement>(".menu");
-
-if (sidebar && menuNav) {
-  const mobileMenuMq = window.matchMedia("(max-width: 900px)");
-  const menuInsertBefore =
-    sidebar.querySelector<HTMLElement>(".sidebar__foot") ?? null;
-
-  const placeMenuForViewport = () => {
-    if (mobileMenuMq.matches) {
-      if (menuNav.parentElement !== document.body) {
-        document.body.appendChild(menuNav);
-      }
-      return;
-    }
-    closeMenu();
-    if (menuNav.parentElement !== sidebar) {
-      sidebar.insertBefore(menuNav, menuInsertBefore);
-    }
-  };
-
-  // Bouton hamburger (affiché dans la topbar sur mobile)
-  const hamburgerBtn = document.createElement("button");
-  hamburgerBtn.className = "hamburger";
-  hamburgerBtn.setAttribute("aria-label", "Ouvrir le menu");
-  hamburgerBtn.setAttribute("aria-expanded", "false");
-  hamburgerBtn.setAttribute("aria-controls", "mobile-menu");
-  hamburgerBtn.innerHTML = `<span class="iconify" data-icon="mdi:menu" aria-hidden="true"></span>`;
-  sidebar.appendChild(hamburgerBtn);
-
-  menuNav.id = "mobile-menu";
-
-  const profileEl = sidebar.querySelector<HTMLElement>(".profile");
-  if (profileEl) {
-    const menuProfile = document.createElement("div");
-    menuProfile.className = "menu-profile";
-    menuProfile.setAttribute("aria-label", "Profil");
-    menuProfile.innerHTML = profileEl.innerHTML;
-    const firstItem = menuNav.querySelector<HTMLElement>(".menu__item");
-    menuNav.insertBefore(menuProfile, firstItem);
-  }
-
-  // Bouton de fermeture dans le drawer
-  const closeBtn = document.createElement("button");
-  closeBtn.className = "menu-close";
-  closeBtn.type = "button";
-  closeBtn.setAttribute("aria-label", "Fermer le menu");
-  closeBtn.innerHTML = `<span class="iconify" data-icon="mdi:close" aria-hidden="true"></span>`;
-  menuNav.prepend(closeBtn);
-
-  // Overlay semi-transparent
-  const overlay = document.createElement("div");
-  overlay.className = "nav-overlay";
-  overlay.setAttribute("aria-hidden", "true");
-  document.body.appendChild(overlay);
-
-  const openMenu = () => {
-    if (!mobileMenuMq.matches) return;
-    placeMenuForViewport();
-    menuNav.classList.add("menu--open");
-    overlay.classList.add("nav-overlay--open");
-    hamburgerBtn.setAttribute("aria-expanded", "true");
-    hamburgerBtn.innerHTML = `<span class="iconify" data-icon="mdi:close" aria-hidden="true"></span>`;
-    document.body.style.overflow = "hidden";
-  };
-
-  const closeMenu = () => {
-    menuNav.classList.remove("menu--open");
-    overlay.classList.remove("nav-overlay--open");
-    hamburgerBtn.setAttribute("aria-expanded", "false");
-    hamburgerBtn.innerHTML = `<span class="iconify" data-icon="mdi:menu" aria-hidden="true"></span>`;
-    document.body.style.overflow = "";
-  };
-
-  hamburgerBtn.addEventListener("click", () => {
-    const isOpen = menuNav.classList.contains("menu--open");
-    isOpen ? closeMenu() : openMenu();
-  });
-
-  closeBtn.addEventListener("click", closeMenu);
-  overlay.addEventListener("click", closeMenu);
-
-  document.addEventListener("keydown", (ev) => {
-    if (ev.key === "Escape" && menuNav.classList.contains("menu--open")) {
-      closeMenu();
-    }
-  });
-
-  mobileMenuMq.addEventListener("change", placeMenuForViewport);
-  placeMenuForViewport();
-
-  // Fermer le menu après avoir cliqué sur un lien
-  menuNav.querySelectorAll<HTMLAnchorElement>(".menu__item").forEach((a) => {
-    a.addEventListener("click", closeMenu);
-  });
-}
-// ──────────────────────────────────────────────────────────────────────────
-
-const emailJsPublicKey =
-  import.meta.env.VITE_EMAILJS_PUBLIC_KEY?.trim() || "vGmk1kR_8INtnaZ-c";
-const emailJsServiceId = (import.meta.env.VITE_EMAILJS_SERVICE_ID ?? "").trim();
-const emailJsTemplateId =
-  (import.meta.env.VITE_EMAILJS_TEMPLATE_ID ?? "").trim() ||
-  "template_fdydcwk";
-
-const form = document.querySelector<HTMLFormElement>("#contact-form");
-if (form) {
-  setupContactForm(form, {
-    serviceId: emailJsServiceId,
-    templateId: emailJsTemplateId,
-    publicKey: emailJsPublicKey,
-  });
-}
-
-const setActiveMenu = (id: string) => {
-  document.querySelectorAll<HTMLAnchorElement>(".menu__item").forEach((a) => {
-    a.classList.toggle("is-active", a.getAttribute("href") === `#${id}`);
-  });
-};
-
-const content = document.querySelector<HTMLElement>("main.content");
-const sections = Array.from(
-  document.querySelectorAll<HTMLElement>("main.content > section[id]"),
-);
-const io = new IntersectionObserver(
-  (entries) => {
-    const visible = entries
-      .filter((e) => e.isIntersecting)
-      .sort(
-        (a, b) => (b.intersectionRatio ?? 0) - (a.intersectionRatio ?? 0),
-      )[0];
-    if (visible?.target?.id) setActiveMenu(visible.target.id);
-  },
-  {
-    root: content,
-    rootMargin: "-20% 0px -70% 0px",
-    threshold: [0.1, 0.25, 0.5],
-  },
-);
-sections.forEach((s) => io.observe(s));
-
-// Animation des éléments individuels au scroll
-const animationObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      const el = entry.target as HTMLElement;
-      const animType = el.dataset.animType || "animate-fade-in-up";
-      if (entry.isIntersecting) {
-        el.classList.add(animType);
-      } else {
-        el.classList.remove(animType);
-      }
-    });
-  },
-  {
-    root: content,
-    rootMargin: "50px 0px 50px 0px",
-    threshold: 0.1,
-  },
-);
-
-// Observer tous les éléments animables
-const animatableElements = Array.from(
-  document.querySelectorAll<HTMLElement>(
-    ".panel__title h1, .panel__title h2, .panel__head h1, .panel__head .subtitle, .panel__head .typewrap, .panel__body > *, .skill, .card, .tItem",
-  ),
-);
-
-animatableElements.forEach((el, index) => {
-  el.style.opacity = "0";
-  if (el.dataset.animType === undefined) {
-    el.dataset.animType = "animate-fade-in-up";
-  }
-  el.style.animationDelay = `${(index % 5) * 0.05}s`;
-  animationObserver.observe(el);
-});
-
-let filteredProjects = projects;
-let currentIndex = 0;
-const carouselInner = document.querySelector<HTMLElement>("#carousel-inner");
-const carouselIndicators = document.querySelector<HTMLDivElement>(
-  "#carousel-indicators",
-);
-const prevBtn = document.querySelector<HTMLButtonElement>("#prev-btn");
-const nextBtn = document.querySelector<HTMLButtonElement>("#next-btn");
-
-const updateCarousel = () => {
-  if (!carouselInner) return;
-
-  if (currentIndex >= filteredProjects.length) {
-    currentIndex = 0;
-  }
-
-  carouselInner.innerHTML = filteredProjects
-    .map(
-      (p, idx) => `
-    <div class="carousel-item" data-index="${idx}">
-      ${renderProjectMedia(p.media)}
+  <dialog class="lightbox-dialog" id="lightbox-dialog" aria-label="Visionneuse de captures">
+    <div class="lightbox-inner">
+      <img class="lightbox-img" id="lightbox-img" src="" alt="" />
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Fermer la visionneuse" autofocus>
+        ${icons.times()}
+      </button>
+      <button type="button" class="stage-nav-btn stage-nav-btn--prev" id="lightbox-prev" aria-label="Capture précédente">
+        ${icons.chevronLeft()}
+      </button>
+      <button type="button" class="stage-nav-btn stage-nav-btn--next" id="lightbox-next" aria-label="Capture suivante">
+        ${icons.chevronRight()}
+      </button>
+      <p class="lightbox-caption" id="lightbox-caption"></p>
     </div>
-    `,
-    )
-    .join("");
+  </dialog>
+</div>
+`
 
-  const translateX = -currentIndex * 100;
-  carouselInner.style.transform = `translateX(${translateX}%)`;
+// ── Sidebar Mobile Drawer & Scroll-to-Top ──────────────────────────────────
+const pageView = document.querySelector<HTMLElement>('#page-view')!
+const sidebar = document.querySelector<HTMLElement>('#sidebar-nav')
+const hamburgerBtn = document.querySelector<HTMLButtonElement>('#hamburger-btn')
+const drawerCloseBtn = document.querySelector<HTMLButtonElement>('#drawer-close')
+const drawerOverlay = document.querySelector<HTMLElement>('#drawer-overlay')
+const navItems = Array.from(document.querySelectorAll<HTMLAnchorElement>('.nav__item'))
+const scrollTopBtn = document.querySelector<HTMLButtonElement>('#scroll-top-btn')
 
-  if (carouselIndicators) {
-    carouselIndicators.innerHTML = filteredProjects
-      .map(
-        (_p, idx) => `
-      <button
-        type="button"
-        class="carousel-indicator${idx === currentIndex ? " is-active" : ""}"
-        data-dot="${idx}"
-        aria-label="Image ${idx + 1}"
-      ></button>
-      `,
-      )
-      .join("");
-  }
-};
-
-const nextSlide = () => {
-  currentIndex = (currentIndex + 1) % filteredProjects.length;
-  updateCarousel();
-};
-
-const prevSlide = () => {
-  currentIndex =
-    (currentIndex - 1 + filteredProjects.length) % filteredProjects.length;
-  updateCarousel();
-};
-
-if (prevBtn && nextBtn) {
-  prevBtn.addEventListener("click", prevSlide);
-  nextBtn.addEventListener("click", nextSlide);
+const openDrawer = () => {
+  sidebar?.classList.add('is-open')
+  drawerOverlay?.classList.add('is-open')
+  hamburgerBtn?.setAttribute('aria-expanded', 'true')
+  document.body.classList.add('modal-open')
 }
 
-carouselIndicators?.addEventListener("click", (ev) => {
-  const target = ev.target as HTMLElement;
-  if (!target) return;
-  const dot = target.closest<HTMLButtonElement>(".carousel-indicator");
-  if (!dot) return;
-  const index = Number(dot.dataset.dot);
-  if (Number.isNaN(index)) return;
-  currentIndex = index;
-  updateCarousel();
-});
+const closeDrawer = () => {
+  sidebar?.classList.remove('is-open')
+  drawerOverlay?.classList.remove('is-open')
+  hamburgerBtn?.setAttribute('aria-expanded', 'false')
+  document.body.classList.remove('modal-open')
+}
 
-// Auto advance every 1 second
-setInterval(nextSlide, 1000);
+hamburgerBtn?.addEventListener('click', openDrawer)
+drawerCloseBtn?.addEventListener('click', closeDrawer)
+drawerOverlay?.addEventListener('click', closeDrawer)
+scrollTopBtn?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }))
 
-const filterRadios = Array.from(
-  document.querySelectorAll<HTMLInputElement>(".fRadio"),
-);
+// ── Native <dialog> Fullscreen Lightbox ────────────────────────────────────
+const lightboxDialog = document.querySelector<HTMLDialogElement>('#lightbox-dialog')
+const lightboxImg = document.querySelector<HTMLImageElement>('#lightbox-img')
+const lightboxCaption = document.querySelector<HTMLElement>('#lightbox-caption')
+const lightboxClose = document.querySelector<HTMLButtonElement>('#lightbox-close')
+const lightboxPrev = document.querySelector<HTMLButtonElement>('#lightbox-prev')
+const lightboxNext = document.querySelector<HTMLButtonElement>('#lightbox-next')
 
-const updateFilters = () => {
-  const selectedFilter =
-    filterRadios.find((input) => input.checked)?.dataset.filter ?? "all";
-  filteredProjects =
-    selectedFilter === "all"
-      ? projects
-      : projects.filter((p) => p.category === selectedFilter);
-  currentIndex = 0; // Reset to first
-  updateCarousel();
-};
+let lightboxSlides: Array<{ src: string; caption: string }> = []
+let lightboxIdx = 0
+let lastTriggerBeforeLightbox: HTMLElement | null = null
 
-filterRadios.forEach((input) => {
-  input.addEventListener("change", () => {
-    if (input.checked) {
-      updateFilters();
+function renderLightbox() {
+  const slide = lightboxSlides[lightboxIdx]
+  if (!slide || !lightboxImg || !lightboxCaption) return
+  lightboxImg.src = slide.src
+  lightboxImg.alt = slide.caption
+  lightboxCaption.textContent = `${slide.caption} · ${lightboxIdx + 1} / ${lightboxSlides.length}`
+}
+
+function openLightbox(slides: Array<{ src: string; caption: string }>, startIdx = 0) {
+  lastTriggerBeforeLightbox = document.activeElement as HTMLElement | null
+  lightboxSlides = slides
+  lightboxIdx = Math.max(0, Math.min(slides.length - 1, startIdx))
+  renderLightbox()
+  if (lightboxDialog && !lightboxDialog.open) {
+    lightboxDialog.showModal()
+  }
+  lightboxClose?.focus()
+}
+
+function closeLightbox() {
+  if (lightboxDialog?.open) {
+    lightboxDialog.close()
+  }
+}
+
+lightboxDialog?.addEventListener('close', () => {
+  lastTriggerBeforeLightbox?.focus?.()
+  lastTriggerBeforeLightbox = null
+})
+
+lightboxClose?.addEventListener('click', closeLightbox)
+lightboxDialog?.addEventListener('click', (ev) => {
+  if (ev.target === lightboxDialog || (ev.target as HTMLElement).classList.contains('lightbox-inner')) {
+    closeLightbox()
+  }
+})
+lightboxPrev?.addEventListener('click', () => {
+  if (!lightboxSlides.length) return
+  lightboxIdx = (lightboxIdx - 1 + lightboxSlides.length) % lightboxSlides.length
+  renderLightbox()
+})
+lightboxNext?.addEventListener('click', () => {
+  if (!lightboxSlides.length) return
+  lightboxIdx = (lightboxIdx + 1) % lightboxSlides.length
+  renderLightbox()
+})
+
+document.addEventListener('keydown', (ev) => {
+  if (ev.key === 'Escape' && sidebar?.classList.contains('is-open')) {
+    closeDrawer()
+  }
+  if (lightboxDialog?.open) {
+    if (ev.key === 'ArrowLeft') lightboxPrev?.click()
+    if (ev.key === 'ArrowRight') lightboxNext?.click()
+  }
+})
+
+// ── Route & View Mounting Lifecycle ────────────────────────────────────────
+let cleanupCurrentView: () => void = () => {}
+
+function setActiveNav(id: string, isCaseStudy = false) {
+  navItems.forEach((item) => {
+    const isMatch = item.dataset.navId === id
+    item.classList.toggle('selected', isMatch)
+    if (isCaseStudy && isMatch) {
+      item.setAttribute('aria-current', 'location')
+    } else {
+      item.removeAttribute('aria-current')
     }
-  });
-});
-
-// Initialize
-updateCarousel();
-
-// ── Certifications Carousel ────────────────────────────────────────────────
-type Certification = {
-  title: string;
-  issuer: string;
-  date: string;
-  credentialUrl?: string;
-  media: ProjectMedia;
-};
-
-const certifications: Certification[] = [
-  { title: "Certification 1", issuer: "", date: "", media: { kind: "image", src: cert1, alt: "Certificat 1" } },
-  { title: "Certification 2", issuer: "", date: "", media: { kind: "image", src: cert2, alt: "Certificat 2" } },
-  { title: "Certification 3", issuer: "", date: "", media: { kind: "image", src: cert3, alt: "Certificat 3" } },
-  { title: "Certification 4", issuer: "", date: "", media: { kind: "image", src: cert4, alt: "Certificat 4" } },
-  { title: "Certification 5", issuer: "", date: "", media: { kind: "image", src: cert5, alt: "Certificat 5" } },
-  { title: "Certification 6", issuer: "", date: "", media: { kind: "image", src: cert6, alt: "Certificat 6" } },
-  { title: "Certification 7", issuer: "", date: "", media: { kind: "image", src: cert7, alt: "Certificat 7" } },
-  { title: "Certification 8", issuer: "", date: "", media: { kind: "image", src: cert8, alt: "Certificat 8" } },
-  { title: "Certification 9", issuer: "", date: "", media: { kind: "image", src: cert9, alt: "Certificat 9" } },
-  { title: "Certification 10", issuer: "", date: "", media: { kind: "image", src: cert10, alt: "Certificat 10" } },
-  { title: "Certification 11", issuer: "", date: "", media: { kind: "image", src: cert11, alt: "Certificat 11" } },
-  { title: "Certification 12", issuer: "", date: "", media: { kind: "image", src: cert12, alt: "Certificat 12" } },
-  { title: "Certification 13", issuer: "", date: "", media: { kind: "image", src: cert13, alt: "Certificat 13" } },
-  { title: "Certification 14", issuer: "", date: "", media: { kind: "image", src: cert14, alt: "Certificat 14" } },
-];
-
-const renderCertCard = (cert: Certification, idx: number) => `
-  <div class="carousel-item" data-index="${idx}">
-    ${renderProjectMedia(cert.media)}
-  </div>
-`;
-
-let certIndex = 0;
-const certCarouselInner = document.querySelector<HTMLElement>("#cert-carousel-inner");
-const certCarouselIndicators = document.querySelector<HTMLDivElement>("#cert-carousel-indicators");
-const certPrevBtn = document.querySelector<HTMLButtonElement>("#cert-prev-btn");
-const certNextBtn = document.querySelector<HTMLButtonElement>("#cert-next-btn");
-
-const updateCertCarousel = () => {
-  if (!certCarouselInner) return;
-
-  if (certIndex >= certifications.length) certIndex = 0;
-
-  certCarouselInner.innerHTML = certifications
-    .map((c, idx) => renderCertCard(c, idx))
-    .join("");
-
-  const translateX = -certIndex * 100;
-  certCarouselInner.style.transform = `translateX(${translateX}%)`;
-
-  if (certCarouselIndicators) {
-    certCarouselIndicators.innerHTML = certifications
-      .map(
-        (_c, idx) => `
-      <button
-        type="button"
-        class="carousel-indicator${idx === certIndex ? " is-active" : ""}"
-        data-dot="${idx}"
-        aria-label="Certification ${idx + 1}"
-      ></button>
-      `,
-      )
-      .join("");
-  }
-};
-
-const nextCertSlide = () => {
-  certIndex = (certIndex + 1) % certifications.length;
-  updateCertCarousel();
-};
-
-const prevCertSlide = () => {
-  certIndex = (certIndex - 1 + certifications.length) % certifications.length;
-  updateCertCarousel();
-};
-
-if (certPrevBtn && certNextBtn) {
-  certPrevBtn.addEventListener("click", prevCertSlide);
-  certNextBtn.addEventListener("click", nextCertSlide);
+  })
 }
 
-certCarouselIndicators?.addEventListener("click", (ev) => {
-  const target = ev.target as HTMLElement;
-  if (!target) return;
-  const dot = target.closest<HTMLButtonElement>(".carousel-indicator");
-  if (!dot) return;
-  const index = Number(dot.dataset.dot);
-  if (Number.isNaN(index)) return;
-  certIndex = index;
-  updateCertCarousel();
-});
+function mountHomeInteractions(hash: string) {
+  const cleanups: Array<() => void> = []
 
-// Auto advance every 4 seconds
-setInterval(nextCertSlide, 4000);
+  const canvas = document.querySelector<HTMLCanvasElement>('#hero-canvas')
+  if (canvas) {
+    cleanups.push(mountHeroScene({ canvas }))
+  }
 
-// Initialize certifications
-updateCertCarousel();
-// ──────────────────────────────────────────────────────────────────────────
+  let unmountTilt = mountTilt3D(pageView)
+  const unmountReveal = mountScrollReveal(pageView)
+  cleanups.push(() => {
+    unmountTilt()
+    unmountReveal()
+  })
 
-const statusText = document.querySelector<HTMLElement>("#status-text");
-const statusBar = document.querySelector<HTMLElement>("#status-bar");
-if (statusText && statusBar) {
-  const phrases = ["Je suis disponible maintenant !", "Je suis en ligne !"];
+  // Typed.js-style Hero Typewriter
+  const typedEl = document.querySelector<HTMLElement>('#typed')
+  if (typedEl) {
+    const phrases = [
+      'conçois des plateformes web sur mesure.',
+      'développe des applications mobiles Flutter.',
+      'construis des API sécurisées et évolutives.',
+    ]
+    let pIdx = 0
+    let cIdx = 0
+    let deleting = false
+    let timer = 0
 
-  const typingMs = 38;
-  const erasingMs = 22;
-  const holdMs = 900;
-
-  let phraseIndex = 0;
-  let charIndex = 0;
-  let direction: "forward" | "backward" = "forward";
-  let timer = 0;
-
-  const setProgress = (value01: number) => {
-    const v = Math.max(0, Math.min(1, value01));
-    statusBar.style.width = `${(v * 100).toFixed(2)}%`;
-  };
-
-  const tick = () => {
-    const text = phrases[phraseIndex] ?? "";
-
-    if (direction === "forward") {
-      charIndex = Math.min(text.length, charIndex + 1);
-      statusText.textContent = text.slice(0, charIndex);
-      setProgress(text.length === 0 ? 0 : charIndex / text.length);
-
-      if (charIndex >= text.length) {
-        direction = "backward";
-        timer = window.setTimeout(tick, holdMs);
-        return;
+    const tickType = () => {
+      const current = phrases[pIdx] ?? ''
+      if (!deleting) {
+        cIdx = Math.min(current.length, cIdx + 1)
+        typedEl.textContent = current.slice(0, cIdx)
+        if (cIdx >= current.length) {
+          deleting = true
+          timer = window.setTimeout(tickType, 1600)
+          return
+        }
+        timer = window.setTimeout(tickType, 32)
+        return
       }
-
-      timer = window.setTimeout(tick, typingMs);
-      return;
+      cIdx = Math.max(0, cIdx - 1)
+      typedEl.textContent = current.slice(0, cIdx)
+      if (cIdx <= 0) {
+        deleting = false
+        pIdx = (pIdx + 1) % phrases.length
+        timer = window.setTimeout(tickType, 250)
+        return
+      }
+      timer = window.setTimeout(tickType, 18)
     }
+    tickType()
+    cleanups.push(() => window.clearTimeout(timer))
+  }
 
-    // backward
-    charIndex = Math.max(0, charIndex - 1);
-    statusText.textContent = text.slice(0, charIndex);
-    setProgress(text.length === 0 ? 0 : charIndex / text.length);
-
-    if (charIndex <= 0) {
-      phraseIndex = (phraseIndex + 1) % phrases.length;
-      direction = "forward";
-      timer = window.setTimeout(tick, typingMs);
-      return;
+  // À propos Portrait Cycling
+  const portraitWrap = document.querySelector<HTMLElement>('#portrait-cycler')
+  if (portraitWrap) {
+    const imgs = Array.from(portraitWrap.querySelectorAll<HTMLImageElement>('.portrait-card__img'))
+    if (imgs.length > 1) {
+      let idx = 0
+      const interval = window.setInterval(() => {
+        imgs[idx]?.classList.remove('is-active')
+        idx = (idx + 1) % imgs.length
+        imgs[idx]?.classList.add('is-active')
+      }, 4200)
+      cleanups.push(() => window.clearInterval(interval))
     }
+  }
 
-    timer = window.setTimeout(tick, erasingMs);
-  };
+  // Scroll Spy
+  const sectionIds = [
+    'accueil',
+    'a-propos',
+    'experience',
+    'portfolio',
+    'competence',
+    'formation',
+    'certifications',
+    'contact',
+  ]
+  const sectionEls = sectionIds
+    .map((id) => document.getElementById(id))
+    .filter((el): el is HTMLElement => Boolean(el))
 
-  tick();
-  window.addEventListener(
-    "beforeunload",
-    () => {
-      window.clearTimeout(timer);
-    },
-    { once: true },
-  );
+  const updateScrollState = () => {
+    scrollTopBtn?.classList.toggle('is-visible', window.scrollY > 70)
+    let activeId = sectionIds[0]
+    for (const sec of sectionEls) {
+      const rect = sec.getBoundingClientRect()
+      if (rect.top <= 140 && rect.bottom >= 140) {
+        activeId = sec.id
+        break
+      }
+    }
+    setActiveNav(activeId, false)
+  }
+  window.addEventListener('scroll', updateScrollState, { passive: true })
+  updateScrollState()
+  cleanups.push(() => window.removeEventListener('scroll', updateScrollState))
+
+  // Portfolio Filtering
+  const projectsGrid = document.querySelector<HTMLElement>('#projects-grid')
+  const projectsCountEl = document.querySelector<HTMLElement>('#projects-count')
+  const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.filter-pill'))
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter as 'all' | ProjectCategory
+      filterButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)))
+      const list =
+        filter === 'all' ? projects : projects.filter((p) => p.categories.includes(filter))
+
+      if (projectsGrid) {
+        projectsGrid.innerHTML = list.map((p, i) => renderProjectCard(p, i)).join('')
+        projectsGrid.querySelectorAll<HTMLElement>('[data-aos]').forEach((el) => {
+          el.classList.add('aos-init', 'aos-animate')
+        })
+        unmountTilt()
+        unmountTilt = mountTilt3D(pageView)
+      }
+      if (projectsCountEl) {
+        projectsCountEl.textContent = `${list.length} projet${list.length > 1 ? 's' : ''} affiché${list.length > 1 ? 's' : ''}`
+      }
+    })
+  })
+
+  // Certifications Lightbox
+  const certSlides = certifications.map((c) => ({
+    src: c.src,
+    caption: `${c.title} — ${c.issuer} (${c.date})`,
+  }))
+  document.querySelectorAll<HTMLButtonElement>('[data-cert-index]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.certIndex ?? '0')
+      openLightbox(certSlides, idx)
+    })
+  })
+
+  // Contact Form (EmailJS)
+  const emailJsPublicKey =
+    import.meta.env.VITE_EMAILJS_PUBLIC_KEY?.trim() || 'vGmk1kR_8INtnaZ-c'
+  const emailJsServiceId = (import.meta.env.VITE_EMAILJS_SERVICE_ID ?? '').trim()
+  const emailJsTemplateId =
+    (import.meta.env.VITE_EMAILJS_TEMPLATE_ID ?? '').trim() || 'template_fdydcwk'
+
+  const contactForm = document.querySelector<HTMLFormElement>('#contact-form')
+  if (contactForm) {
+    setupContactForm(contactForm, {
+      serviceId: emailJsServiceId,
+      templateId: emailJsTemplateId,
+      publicKey: emailJsPublicKey,
+    })
+  }
+
+  // Target hash scroll
+  if (hash) {
+    const target = document.getElementById(hash.replace(/^#/, ''))
+    if (target) {
+      window.requestAnimationFrame(() => {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      })
+    }
+  } else {
+    window.scrollTo({ top: 0 })
+  }
+
+  return () => cleanups.forEach((fn) => fn())
 }
 
-const toTop = document.querySelector<HTMLButtonElement>(".toTop");
-toTop?.addEventListener("click", () =>
-  content?.scrollTo({ top: 0, behavior: "smooth" }),
-);
-content?.addEventListener(
-  "scroll",
-  () => {
-    if (!toTop || !content) return;
-    toTop.classList.toggle("is-show", content.scrollTop > 500);
-  },
-  { passive: true },
-);
+function mountCaseStudyInteractions(p: ProjectItem) {
+  let slideIdx = 0
 
-document.querySelectorAll<HTMLAnchorElement>(".menu__item").forEach((a) => {
-  a.addEventListener("click", (ev) => {
-    const href = a.getAttribute("href") ?? "";
-    if (!href.startsWith("#")) return;
-    const id = href.slice(1);
-    const target = document.getElementById(id);
-    if (!target || !content) return;
-    ev.preventDefault();
-    target.scrollIntoView({ behavior: "smooth", block: "start" });
-  });
-});
+  const captureBtn = document.querySelector<HTMLButtonElement>('#case-capture-btn')
+  const captureFrame = document.querySelector<HTMLElement>('#case-capture-frame')
+  const captionText = document.querySelector<HTMLElement>('#case-caption-text')
+  const captionCounter = document.querySelector<HTMLElement>('#case-caption-counter')
+  const prevBtn = document.querySelector<HTMLButtonElement>('#case-prev-btn')
+  const nextBtn = document.querySelector<HTMLButtonElement>('#case-next-btn')
+  const thumbs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-case-thumb]'))
+
+  const syncSlide = (next: number) => {
+    if (!p.gallery.length) return
+    slideIdx = (next + p.gallery.length) % p.gallery.length
+    const slide = p.gallery[slideIdx]
+    if (!slide) return
+
+    if (captureFrame) {
+      captureFrame.innerHTML = renderCaseStudyStageCapture(slide, p)
+    }
+    if (captureBtn) {
+      captureBtn.classList.toggle('case-capture-btn--mobile', slide.kind === 'mobile')
+      captureBtn.setAttribute('aria-label', `Agrandir : ${slide.caption}`)
+    }
+    if (captionText) captionText.textContent = slide.caption
+    if (captionCounter) captionCounter.textContent = `${slideIdx + 1} / ${p.gallery.length}`
+
+    thumbs.forEach((t, i) => {
+      const active = i === slideIdx
+      t.classList.toggle('is-active', active)
+      t.setAttribute('aria-current', active ? 'true' : 'false')
+    })
+  }
+
+  prevBtn?.addEventListener('click', () => syncSlide(slideIdx - 1))
+  nextBtn?.addEventListener('click', () => syncSlide(slideIdx + 1))
+  captureBtn?.addEventListener('click', () => openLightbox(p.gallery, slideIdx))
+  thumbs.forEach((t) =>
+    t.addEventListener('click', () => {
+      syncSlide(Number(t.dataset.caseThumb ?? '0'))
+    }),
+  )
+
+  const onScroll = () => {
+    scrollTopBtn?.classList.toggle('is-visible', window.scrollY > 70)
+  }
+  window.addEventListener('scroll', onScroll, { passive: true })
+  onScroll()
+  setActiveNav('portfolio', true)
+  window.scrollTo({ top: 0 })
+
+  return () => {
+    window.removeEventListener('scroll', onScroll)
+  }
+}
+
+function getProjectFromPath(pathname: string): ProjectItem | undefined {
+  const clean = pathname.replace(/\/+$/, '')
+  const match = clean.match(/^\/projets\/([^/]+)$/)
+  if (!match) return undefined
+  const slug = decodeURIComponent(match[1])
+  return projects.find((p) => p.slug === slug)
+}
+
+function renderRoute(pathname: string, hash: string) {
+  cleanupCurrentView()
+  const project = getProjectFromPath(pathname)
+
+  if (project) {
+    document.title = `${project.title} — Étude de cas | Marcel Omer ACOSSINOU`
+    pageView.innerHTML = renderCaseStudyPage(project)
+    cleanupCurrentView = mountCaseStudyInteractions(project)
+    return
+  }
+
+  document.title = DEFAULT_TITLE
+  pageView.innerHTML = renderHomeSections()
+  cleanupCurrentView = mountHomeInteractions(hash)
+}
+
+function navigateTo(urlString: string) {
+  const url = new URL(urlString, window.location.origin)
+  const samePath = url.pathname === window.location.pathname
+
+  closeDrawer()
+
+  if (samePath && url.hash) {
+    history.pushState(null, '', `${url.pathname}${url.hash}`)
+    const target = document.getElementById(url.hash.slice(1))
+    target?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    return
+  }
+
+  history.pushState(null, '', `${url.pathname}${url.hash}`)
+  renderRoute(url.pathname, url.hash)
+}
+
+// Intercept internal SPA links globally (preserve modifier clicks for new tab)
+document.addEventListener('click', (ev) => {
+  if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) {
+    return
+  }
+  const anchor = (ev.target as HTMLElement | null)?.closest<HTMLAnchorElement>('a[data-spa-link]')
+  if (!anchor) return
+  const href = anchor.getAttribute('href')
+  if (!href) return
+  ev.preventDefault()
+  navigateTo(href)
+})
+
+window.addEventListener('popstate', () => {
+  renderRoute(window.location.pathname, window.location.hash)
+})
+
+// Initial route render
+renderRoute(window.location.pathname, window.location.hash)

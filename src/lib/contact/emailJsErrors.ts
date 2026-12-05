@@ -12,6 +12,9 @@ export function getContactSendUserMessage(error: unknown): string {
     if (error.status === 403) {
       return "Envoi refusé (sécurité ou quota). Réessayez dans quelques minutes ou écrivez-moi directement à acsomer752@gmail.com.";
     }
+    if (error.status === 412) {
+      return "L’accès Gmail d’EmailJS a expiré. Reconnectez votre compte Gmail dans EmailJS, puis réessayez.";
+    }
     if (error.status === 429) {
       return "Trop de tentatives. Patientez quelques minutes avant de réessayer.";
     }
